@@ -1,0 +1,120 @@
+---
+const { lista = [] } = Astro.props;
+---
+
+<div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+  {
+    lista.map((item, i) => (
+      <article
+        class:list={[
+          "tarjeta",
+          i === 0 ? "tarjeta-amarilla" : i === 1 ? "tarjeta-azul" : "tarjeta-rosa",
+        ]}
+      >
+        <div class="estrellas" aria-label="Cinco estrellas">
+          ★★★★★
+        </div>
+
+        <p class="opinion">"{item.texto}"</p>
+
+        <div class="usuario">
+          {item.foto ? (
+            <img src={item.foto} alt="" loading="lazy" />
+          ) : (
+            <div class="avatar">{item.nombre?.charAt(0) || "B"}</div>
+          )}
+
+          <div>
+            <h3>{item.nombre}</h3>
+            <span>{item.detalle}</span>
+          </div>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<style>
+  .tarjeta {
+    padding: 25px;
+    border: 3px solid #222;
+    border-radius: 12px;
+    color: #222;
+    box-shadow: 5px 5px 0 #222;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .tarjeta:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 #222;
+  }
+
+  .tarjeta-amarilla {
+    background: #ffe08a;
+  }
+
+  .tarjeta-azul {
+    background: #9edcf2;
+  }
+
+  .tarjeta-rosa {
+    background: #f5b8cf;
+  }
+
+  .estrellas {
+    color: #222;
+    font-size: 20px;
+    letter-spacing: 4px;
+  }
+
+  .opinion {
+    margin: 20px 0;
+    min-height: 75px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 15px;
+    border-top: 2px solid rgb(34 34 34 / 25%);
+  }
+
+  .usuario img,
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border: 2px solid #222;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: #222;
+    font-weight: bold;
+    font-size: 18px;
+  }
+
+  .usuario h3 {
+    font-size: 14px;
+    font-weight: bold;
+  }
+
+  .usuario span {
+    color: #444;
+    font-size: 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tarjeta {
+      transition: none;
+    }
+  }
+</style>

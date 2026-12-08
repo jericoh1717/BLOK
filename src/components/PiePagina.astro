@@ -1,0 +1,67 @@
+---
+/*
+  Pie de página de BLOCK:
+  contacto, dirección, horario y franja inferior.
+  Los datos generales salen de src/datos/sitio.ts.
+*/
+import Contenedor from "./ui/Contenedor.astro";
+import { sitio } from "../datos/sitio";
+
+const anio = new Date().getFullYear();
+---
+
+<footer id="contacto" class="border-t-[3px] border-borde">
+  <div class="grid md:grid-cols-3">
+    <!-- CONTACTO -->
+    <div class="bg-marca p-8 text-marca-contraste md:p-10">
+      <p class="font-titulos text-3xl uppercase">Escríbenos</p>
+
+      <!-- CORREO -->
+      <a
+        href={`mailto:${sitio.correo}`}
+        class="mt-4 block text-lg font-bold underline underline-offset-4"
+      >
+        {sitio.correo}
+      </a>
+
+      <!-- WHATSAPP -->
+      <a
+        href="https://wa.me/593987181605"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 block text-lg font-bold underline underline-offset-4"
+      >
+        WhatsApp: 0987181605
+      </a>
+    </div>
+
+    <!-- ESTUDIO -->
+    <div
+      class="border-y-[3px] border-borde bg-superficie p-8 md:border-x-[3px] md:border-y-0 md:p-10"
+    >
+      <p class="font-titulos text-3xl uppercase">Estudio</p>
+
+      <p class="mt-4 text-lg">
+        Av. Simón Bolívar<br />
+        Quito, Ecuador
+      </p>
+    </div>
+
+    <!-- HORARIO -->
+    <div class="bg-texto-suave p-8 text-marca-contraste md:p-10">
+      <p class="font-titulos text-3xl uppercase">Horario</p>
+
+      <p class="mt-4 text-lg">
+        Miércoles a domingo<br />
+        12:00 a 22:00
+      </p>
+    </div>
+  </div>
+
+  <!-- FRANJA INFERIOR -->
+  <div class="border-t-[3px] border-borde bg-texto text-fondo">
+    <Contenedor class="py-4 text-sm font-bold uppercase">
+      <p>© {anio} {sitio.pie}</p>
+    </Contenedor>
+  </div>
+</footer>

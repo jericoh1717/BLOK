@@ -1,0 +1,260 @@
+---
+/*
+  Página de inicio de BLOCK.
+  TC2: cuatro gadgets incorporados.
+*/
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+
+import Cifras from "../components/gadgets/Cifras.astro";
+import TarjetaProducto from "../components/gadgets/TarjetaProducto.astro";
+import Testimonios from "../components/gadgets/Testimonios.astro";
+import Preguntas from "../components/gadgets/Preguntas.astro";
+
+const servicios = [
+  {
+    numero: "01",
+    titulo: "Identidad",
+    texto: "Logos, colores y tipografía que se reconocen de lejos.",
+    fondo: "bg-marca text-marca-contraste",
+  },
+  {
+    numero: "02",
+    titulo: "Señalética",
+    texto: "Rótulos y sistemas para que nadie se pierda.",
+    fondo: "bg-superficie text-texto",
+  },
+  {
+    numero: "03",
+    titulo: "Carteles",
+    texto: "Afiches de un solo golpe de vista.",
+    fondo: "bg-texto-suave text-marca-contraste",
+  },
+];
+---
+
+<Layout title="BLOCK · Estudio de diseño en Quito">
+  <!-- GADGET 1: CIFRAS -->
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>BLOCK en números</h2>
+
+    <Cifras
+      lista={[
+        { valor: 3, texto: "servicios creativos" },
+        { valor: 1, texto: "estudio de diseño" },
+        { valor: 1, texto: "ciudad: Quito" },
+      ]}
+    />
+  </section>
+
+  <!-- PORTADA PRINCIPAL -->
+
+  <section class="border-b-[3px] border-borde">
+    <div class="grid lg:grid-cols-2">
+      <div class="flex flex-col justify-center gap-6 p-6 sm:p-8 md:p-14">
+        <p class="text-sm font-bold tracking-widest text-texto-suave uppercase">
+          Estudio creativo · Quito
+        </p>
+
+        <h1 class="font-titulos text-5xl leading-[0.9] uppercase sm:text-6xl md:text-7xl">
+          Innovación<br />
+          y recreación<br />
+          <span class="text-marca">sin limites.</span>
+        </h1>
+
+        <p class="max-w-md text-lg">Donde cada idea tiene su lugar.</p>
+
+        <a
+          href="#contacto"
+          class="w-fit bg-marca px-6 py-3 font-bold text-marca-contraste uppercase shadow-marca transition borde-marca hover:translate-x-1 hover:translate-y-1 hover:shadow-none motion-reduce:transition-none"
+        >
+          Hablemos
+        </a>
+      </div>
+
+      <div
+        aria-hidden="true"
+        class="grid min-h-[22rem] grid-cols-3 grid-rows-3 gap-[3px] border-t-[3px] border-borde bg-texto lg:border-t-0 lg:border-l-[3px]"
+      >
+        <div class="col-span-2 row-span-2 bg-marca"></div>
+        <div class="bg-fondo"></div>
+        <div class="row-span-2 bg-superficie"></div>
+        <div class="bg-fondo"></div>
+        <div class="bg-texto-suave"></div>
+        <div class="bg-fondo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTUDIO -->
+
+  <section id="estudio" class="border-b-[3px] border-borde bg-superficie">
+    <Contenedor class="py-16 md:py-24">
+      <p class="max-w-4xl font-titulos text-3xl leading-tight uppercase md:text-5xl">
+        Creemos en grande, Creamos en grande.
+      </p>
+    </Contenedor>
+  </section>
+
+  <!-- GADGET 2: TARJETAS DE PRODUCTOS Y SERVICIOS -->
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>
+      Proyectos y servicios destacados
+    </h2>
+
+    <div class="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-revelar-cascada>
+      <TarjetaProducto
+        imagen="/public/identidad-visual.jpg.jpg"
+        alt="Diseño de identidad visual para una marca"
+        nombre="Identidad visual"
+        descripcion="Logos, colores y tipografías para construir tu marca."
+        precio="Consultar"
+        etiqueta="Diseño"
+        numero="593987181605"
+      />
+
+      <TarjetaProducto
+        imagen="/señaletica.jpg"
+        alt="Diseño de señalética para espacios"
+        nombre="Señalética"
+        descripcion="Rótulos y sistemas visuales para orientar y organizar espacios."
+        precio="Consultar"
+        etiqueta="Diseño"
+        numero="593987181605"
+      />
+
+      <TarjetaProducto
+        imagen="/public/carteles.jpg"
+        alt="Colección de carteles gráficos y publicitarios"
+        nombre="Carteles"
+        descripcion="Afiches y piezas gráficas que comunican de manera directa."
+        precio="Consultar"
+        etiqueta="Diseño gráfico"
+        numero="593987181605"
+      />
+    </div>
+  </section>
+
+  <!-- GALERÍA DE IDENTIDAD VISUAL -->
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-4 text-3xl tracking-tight md:text-5xl" data-revelar>
+      Galería de identidad visual
+    </h2>
+
+    <p class="mb-10 max-w-xl text-lg">
+      Composiciones geométricas que exploran el color, las formas y el diseño.
+    </p>
+
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-3">
+      {
+        ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"].map((imagen, i) => (
+          <img
+            src={`/public/${imagen}`}
+            alt={`Composición gráfica de identidad visual ${i + 1}`}
+            class="aspect-square w-full border-[3px] border-borde object-cover"
+            loading="lazy"
+          />
+        ))
+      }
+    </div>
+
+    <h3 class="mt-12 mb-6 text-2xl font-bold uppercase">Proceso de transformación</h3>
+
+    <div class="grid gap-6 sm:grid-cols-2">
+      <div>
+        <img
+          src="/public/antes.jpg"
+          alt="Composición original en escala de grises"
+          class="w-full border-[3px] border-borde"
+          loading="lazy"
+        />
+        <p class="mt-2 font-bold uppercase">Antes</p>
+      </div>
+
+      <div>
+        <img
+          src="/public/despues.jpg"
+          alt="Composición geométrica después de aplicar color"
+          class="w-full border-[3px] border-borde"
+          loading="lazy"
+        />
+        <p class="mt-2 font-bold uppercase">Después</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+
+  <section id="servicios" class="border-b-[3px] border-borde">
+    <Contenedor class="py-16 md:py-24">
+      <h2 class="font-titulos text-4xl uppercase md:text-6xl">Servicios</h2>
+
+      <ul class="mt-10 grid gap-6 md:grid-cols-3" data-revelar-cascada>
+        {
+          servicios.map((s) => (
+            <li class:list={["p-6 shadow-marca borde-marca", s.fondo]}>
+              <p class="font-titulos text-5xl">{s.numero}</p>
+              <h3 class="mt-6 text-2xl uppercase">{s.titulo}</h3>
+              <p class="mt-2">{s.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </Contenedor>
+  </section>
+
+  <!-- GADGET 3: TESTIMONIOS -->
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>Experiencias creativas</h2>
+
+    <Testimonios
+      lista={[
+        {
+          texto: "Un diseño claro y con mucha personalidad.",
+          nombre: "Cliente de muestra 1",
+          detalle: "Proyecto de identidad",
+          foto: "",
+        },
+        {
+          texto: "Una propuesta visual diferente y creativa.",
+          nombre: "Cliente de muestra 2",
+          detalle: "Proyecto gráfico",
+          foto: "",
+        },
+        {
+          texto: "Ideas bien organizadas y una gran propuesta.",
+          nombre: "Cliente de muestra 3",
+          detalle: "Proyecto de diseño",
+          foto: "",
+        },
+      ]}
+    />
+  </section>
+
+  <!-- GADGET 4: PREGUNTAS FRECUENTES -->
+
+  <section class="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6">
+    <h2 class="mb-10 text-3xl tracking-tight md:text-5xl" data-revelar>Preguntas frecuentes</h2>
+
+    <Preguntas
+      lista={[
+        {
+          pregunta: "¿Qué servicios ofrece BLOCK?",
+          respuesta: "Diseño de identidad visual, señalética y carteles.",
+        },
+        {
+          pregunta: "¿Dónde se encuentra BLOCK?",
+          respuesta: "BLOCK es un estudio de diseño ubicado en Quito.",
+        },
+        {
+          pregunta: "¿Cómo puedo solicitar un proyecto?",
+          respuesta: "Puedes contactar al estudio para conversar sobre tu proyecto.",
+        },
+      ]}
+    />
+  </section>
+</Layout>
